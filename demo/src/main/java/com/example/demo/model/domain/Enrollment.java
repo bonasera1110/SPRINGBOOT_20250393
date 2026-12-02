@@ -4,8 +4,8 @@ import java.time.LocalDateTime;
 import jakarta.persistence.*;
 import lombok.Data;
 @Entity // [11주차] 단계 4 : 신청 내역 (회원 1명이 모집글 1개에 신청) : enrollments 테이블
-@Table(name = "enrollments")
-@Data
+@Table(name = "enrollments", uniqueConstraints = // [13주차] 단계 4 : 같은 회원 + 같은 모집글은 한 줄만 (DB 가 막는다)
+@UniqueConstraint(columnNames = {"member_id", "post_id"}))
 public class Enrollment {
 @Id
 @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -18,4 +18,16 @@ private Member member;
 private Post post;
 @Column(nullable = false) // 신청 시간
 private LocalDateTime createdAt;
+public void setPost(Post post2) {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'setPost'");
+}
+public void setMember(Member member2) {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'setMember'");
+}
+public void setCreatedAt(LocalDateTime now) {
+    // TODO Auto-generated method stub
+    throw new UnsupportedOperationException("Unimplemented method 'setCreatedAt'");
+}
 }

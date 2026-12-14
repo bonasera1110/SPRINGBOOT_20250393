@@ -18,6 +18,17 @@ public class DemoController {
         return "hello"; 
     }
     
+
+    @GetMapping("/hello2")
+    public String hello2(Model model) {
+        model.addAttribute("name", "홍길동");
+        model.addAttribute("message", "두 번째 헬로 페이지입니다.");
+        model.addAttribute("course", "Spring Boot");
+        model.addAttribute("number", 2);
+        model.addAttribute("today", java.time.LocalDate.now());
+        return "hello2";
+    }
+
     @GetMapping("/testdb")
     public String getAllTestDBs(Model model) {
     TestDB test = testService.findByName("홍길동");

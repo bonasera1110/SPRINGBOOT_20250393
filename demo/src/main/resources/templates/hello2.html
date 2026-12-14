@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>두 번째 헬로 페이지</title></head>
+<body>
+    <h1>두 번째 헬로 페이지</h1>
+    <p>이름: <span th:text="${name}"></span></p>
+    <p>메시지: <span th:text="${message}"></span></p>
+    <p>과목: <span th:text="${course}"></span></p>
+    <p>번호: <span th:text="${number}"></span></p>
+    <p>날짜: <span th:text="${today}"></span></p>
+    <a th:href="@{/hello}">첫 번째 헬로 페이지</a>
+    <a th:href="@{/}">홈페이지 메인</a>
+</body>
+</html>

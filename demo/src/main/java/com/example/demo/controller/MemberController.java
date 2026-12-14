@@ -21,8 +21,9 @@ MemberService memberService; // 클래스 상단에 객체 주입
 public String signup(MemberForm memberForm, Model model) {
 try {
 memberService.signup(memberForm);
-} catch (IllegalArgumentException e) { // 중복 아이디 등
+} catch (IllegalArgumentException e) { // 중복 아이디 또는 비밀번호 불일치
 model.addAttribute("error", e.getMessage()); // ${error}
+model.addAttribute("memberForm", memberForm);
 return "signup"; // 입력값 유지한 채 다시 가입 화면
 }
 return "redirect:/login?signup"; // 성공 → 로그인 화면
